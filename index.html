@@ -50,7 +50,7 @@ de:{catalog:"Katalog",compare:"Vergleich",about:"Projekt",eyebrow:"Die weltweite
 let lang="fr";const $=id=>document.getElementById(id);let playedIds=JSON.parse(localStorage.getItem("gamepedia_played")||"[]");let collectionIds=JSON.parse(localStorage.getItem("gamepedia_collection")||"[]");let customGames=JSON.parse(localStorage.getItem("gamepedia_custom")||"[]");customGames.forEach(x=>db.push(x));function tr(k){return T[lang][k]||T.fr[k]||k}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>{let k=e.dataset.t;if(T[lang][k])e.innerHTML=T[lang][k]});$("q").placeholder=tr("searchPh");updateTopStats();render()}
 function initFilters(){[...new Set(db.flatMap(x=>x.pl))].sort().forEach(x=>$("platform").add(new Option(x,x)));[...new Set(db.map(x=>x.g))].sort().forEach(x=>$("genre").add(new Option(x,x)));db.forEach(x=>{let label=x.n+" ("+x.y+")";$("a").add(new Option(label,x.id));$("b").add(new Option(label,x.id))});$("a").value=1;$("b").value=2}
-function norm(s){return String(s??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()}
+function norm(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function updateTopStats(){$("collectionTotal").textContent=collectionIds.length;$("databaseTotal").textContent=db.length}
 function render(){
 const q=norm($("q").value),p=$("platform").value,g=$("genre").value,period=$("period").value;
